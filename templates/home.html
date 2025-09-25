@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Book</title>
+</head>
+<body>
+    <div class = "my-form">
+        <form action="/addNewEntry" method = "post">
+            <label for="name">Name</label>
+            <input type="text" name="name" id="name">
+            <label for="no">Ph. No.</label>
+            <input type="text" name="number" id="no">
+            <button type = "submit">Add</button>
+        </form>
+    </div>
+    <br>
+    <div>
+        <table border = "solid">
+            <tr>
+                <th>Name</th>
+                <th>Phone Number</th>
+                <th>Operations</th>
+            </tr>
+            {% for person in persons%}
+            <tr>
+                <td>{{person.name}}</td>
+                <td>
+                    <!-- person.number = [phone1, phone2,...] -->
+                {% for phone in person.numbers %}
+                    {{phone.no}}
+                    <a href="/deletePhone/{{phone.id}}">
+                        <button>Del</button></a>
+                    <br>
+                {% endfor %}
+                </td>
+                <td>
+                    <a href="/deleteperson/{{person.id}}"><button>Delete</button></a>
+                    <form action="/addPhone/{{person.id}}" method = "post">
+                        <input type="text" name = "number">
+                        <button type = "submit">Add</button>
+                    </form>
+                </td>
+            </tr>
+            {{% endfor %}}
+        </table>
+    </div>
+</body>
+</html>
